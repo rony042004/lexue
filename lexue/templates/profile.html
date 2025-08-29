@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+    <div class="profile-container">
+        <h2>Welcome, {{ user.first_name }} {{ user.last_name }}</h2>  <!-- Full name -->
+
+        {% if profile %}
+            {% if profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}" alt="Profile Picture" width="150">
+            {% endif %}
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <!-- <p><strong>Bio:</strong> {{ profile.bio }}</p>  Display bio -->
+            <p><strong>Joined on:</strong> {{ profile.signup_date|date:"F j, Y" }}</p>  <!-- Display signup date -->
+        {% else %}
+            <p>Your profile is incomplete. Please update your profile.</p>
+        {% endif %}
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</body>
+</html>

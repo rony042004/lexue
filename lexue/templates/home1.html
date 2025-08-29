@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home.in</title>
+    <link rel="stylesheet" href="{% static 'css/home1.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h1>LEXUE</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#shoes">Shoes</a></li>
+            <li><a href="#watches">Watches</a></li>
+            <li><a href="#diecast">Diecast</a></li>
+            <li><a href="#about">About</a></li>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'profile' %}">Profile</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+          {% else %}
+            <li><a href="{% url 'log' %}">Login</a></li>
+          {% endif %}
+          
+        </ul>
+    </nav>
+</header>
+
+<!-- <section class="hero">
+    <div class="hero-content">
+        <h2>Bid for the Best!</h2>
+        <p>Find rare shoes, luxury watches, and premium diecast models.</p>
+        
+</section> -->
+
+
+<section id="shoes" class="category">
+    <h2>Shoes</h2>
+
+    <div class="brand-section">
+        <h3>Nike</h3>
+        <div class="items">
+            {% for shoe in nike_shoes %}
+            <div class="item">
+                <img src="{{ shoe.image.url }}" alt="{{ shoe.name }}">
+                <p>{{ shoe.name }}</p>
+                <p><strong>Price:</strong> ₹{{ shoe.price }}</p>
+                <div class="size-selection">
+                    <label for="shoe-size-{{ shoe.id }}">Select Size:</label>
+                    <select id="shoe-size-{{ shoe.id }}" name="shoe_size">
+                        <option value="">-- Size --</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                    </select>
+                </div>
+                <button class="bid-btn">Buy now</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+
+    <div class="brand-section">
+        <h3>Adidas</h3>
+        <div class="items">
+            {% for shoe in adidas_shoes %}
+            <div class="item">
+                <img src="{{ shoe.image.url }}" alt="{{ shoe.name }}">
+                <p>{{ shoe.name }}</p>
+                <p><strong>Price:</strong> ₹{{ shoe.price }}</p>
+                <div class="size-selection">
+                    <label for="shoe-size-{{ shoe.id }}">Select Size:</label>
+                    <select id="shoe-size-{{ shoe.id }}" name="shoe_size">
+                        <option value="">-- Size --</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                    </select>
+                </div>
+                <button class="bid-btn">Buy now</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="brand-section">
+        <h3>Puma</h3>
+        <div class="items">
+            {% for shoe in puma_shoes %}
+            <div class="item">
+                <img src="{{ shoe.image.url }}" alt="{{ shoe.name }}">
+                <p>{{ shoe.name }}</p>
+                <p><strong>Price:</strong> ₹{{ shoe.price }}</p>
+                <div class="size-selection">
+                    <label for="shoe-size-{{ shoe.id }}">Select Size:</label>
+                    <select id="shoe-size-{{ shoe.id }}" name="shoe_size">
+                        <option value="">-- Size --</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                    </select>
+                </div>
+                <button class="bid-btn">Buy now</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="watches" class="category">
+    <h2>Watches</h2>
+
+    <div class="brand-section">
+        <h3>Rolex</h3>
+        <div class="items">
+            {% for watch in rolex_watches %}
+            <div class="item">
+                <img src="{{ watch.image.url }}" alt="{{ watch.name }}">
+                <p>{{ watch.name }}</p>
+                <p><strong>Price:</strong> ₹{{ watch.price }}</p>
+                <button class="bid-btn">Buy now</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="brand-section">
+        <h3>Seiko</h3>
+        <div class="items">
+            {% for watch in seiko_watches %}
+            <div class="item">
+                <img src="{{ watch.image.url }}" alt="{{ watch.name }}">
+                <p>{{ watch.name }}</p>
+                <p><strong>Price:</strong> ₹{{ watch.price }}</p>
+                <button class="bid-btn">Buy now</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="brand-section">
+        <h3>Jacob & Co</h3>
+        <div class="items">
+            {% for watch in jacob_watches %}
+            <div class="item">
+                <img src="{{ watch.image.url }}" alt="{{ watch.name }}">
+                <p>{{ watch.name }}</p>
+                <p><strong>Price:</strong> ₹{{ watch.price }}</p>
+                <button class="bid-btn">Buy now</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+<section id="diecast" class="category">
+    <h2>Diecast Models</h2>
+    <div class="items">
+        {% for diecast in Diecasts %}
+        <div class="item">
+            <img src="{{ diecast.image.url }}" alt="{{ diecast.name }}">
+            <p>{{ diecast.name }}</p>
+            <button class="bid-btn">Buy now</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<footer id="about">
+    <p>About LEXUE - The best place to bid on exclusive sneakers, luxury watches, and rare diecast models.</p>
+</footer>
+
+</body>
+</html>
+
+

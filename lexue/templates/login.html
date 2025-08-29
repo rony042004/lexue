@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+{% if messages %}
+  <ul id="message-popup" style="display: none;">
+    {% for message in messages %}
+      <li class="popup-message {{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const popup = document.getElementById("message-popup");
+    if (popup && popup.children.length > 0) {
+      popup.style.display = "block";
+      const msg = popup.children[0].innerText;
+      alert(msg);  // Replace with a better styled popup if desired
+    }
+  });
+</script>
+
+<body>
+    <div class="login-container">
+        <h2>Login to Your Account</h2>
+        <form method="post" action="{% url 'log' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Login</button>
+
+        </form>
+        <p>Don't have an account? <a href="{% url 'sign' %}">Sign up</a></p>
+    </div>
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li style="color:red;">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>

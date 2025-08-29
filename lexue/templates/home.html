@@ -1,0 +1,47 @@
+<!-- {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1>Welcome to Our Website!</h1>
+            <p>Your journey starts here. Join us today!</p>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </div>
+    </div>
+</body>
+</html> -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEXUE.in</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <div class="header">
+        <nav>
+            <img src="{% static 'image/lexue.jpg' %}" alt="LEXUE Logo" class="logo">
+            <div>
+                <button class="language">English</button>
+                <button type="button" class="submit-btn" onclick="window.location.href='{% url 'sign' %}'">Sign Up</button>
+            </div>
+        </nav>
+        <div class="header-content">
+            <h1>LEXUE</h1>
+            <p>Bid at your fingertip</p>
+            <form class="email">
+                <button type="button" class="submit-btn" onclick="window.location.href='{% url 'log' %}'">Get Started</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
